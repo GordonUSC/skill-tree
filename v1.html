@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Darby's Skill Tree · for Gordon</title>
+<meta name="description" content="Everything Darby can do for Gordon, as an unlockable skill tree.">
+<style>
+:root{--bg:#05060f;--bg2:#0b0c1a;--panel:#11142a;--line:#242843;--ink:#eef0fb;--mut:#969ec2;
+--comms:#49d6e9;--research:#ffce5c;--creative:#ff5fa3;--ops:#54d08a;--data:#a06bff;--world:#ff8a3d;
+--sans:"Avenir Next","Helvetica Neue",Arial,sans-serif;--serif:"Hoefler Text",Palatino,Georgia,serif;--mono:"SFMono-Regular",ui-monospace,Menlo,monospace;}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(900px 700px at 50% 42%,rgba(160,107,255,.08),transparent 60%),var(--bg);color:var(--ink);font-family:var(--sans);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+.wrap{max-width:1000px;margin:0 auto;padding:0 20px}
+header{padding:46px 0 6px;text-align:center}
+.eyebrow{font-family:var(--mono);letter-spacing:.26em;text-transform:uppercase;font-size:12px;color:var(--data)}
+h1{font-family:var(--serif);font-style:italic;font-size:clamp(34px,7vw,64px);line-height:.96;margin:.1em 0 .1em;font-weight:600}
+.sub{color:var(--mut);font-size:15px;max-width:60ch;margin:8px auto 0}
+.prog{max-width:420px;margin:18px auto 4px}
+.bar{height:10px;background:var(--bg2);border:1px solid var(--line);border-radius:999px;overflow:hidden}
+.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--comms),var(--data),var(--creative));width:0;transition:width .6s}
+.prog .lbl{font-family:var(--mono);font-size:12px;color:var(--mut);margin-top:6px;text-align:center}
+.quest{max-width:560px;margin:14px auto 0;background:linear-gradient(135deg,rgba(73,214,233,.12),transparent);border:1px solid rgba(73,214,233,.4);border-radius:14px;padding:14px 18px;text-align:left}
+.quest .q{font-family:var(--mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--comms)}
+.quest h3{margin:.2em 0 .2em;font-size:18px;font-family:var(--serif);font-style:italic}
+.quest p{margin:0;font-size:13.5px;color:#cdd2ea;line-height:1.5}
+.stage{position:relative;margin-top:8px}
+svg#tree{width:100%;height:min(90vh,820px);display:block}
+svg text{font-family:var(--sans);fill:var(--ink);pointer-events:none}
+.edge{stroke:#2a2f50;stroke-width:2}
+.node{cursor:pointer}
+.node text{font-size:10.5px;paint-order:stroke;stroke:#05060f;stroke-width:3px;stroke-linejoin:round;text-anchor:middle}
+.core{font-family:var(--serif);font-style:italic;font-size:19px;fill:var(--ink);text-anchor:middle}
+.panel{position:absolute;left:14px;top:14px;width:280px;max-width:calc(100% - 28px);background:rgba(11,12,26,.95);border:1px solid var(--line);border-radius:16px;padding:18px 20px;transform:translateX(-120%);transition:transform .3s}
+.panel.show{transform:none}
+.panel .x{position:absolute;right:12px;top:9px;color:var(--mut);cursor:pointer;font-size:18px}
+.panel .br{font-family:var(--mono);font-size:10.5px;letter-spacing:.1em;text-transform:uppercase}
+.panel .nm{font-family:var(--serif);font-style:italic;font-size:21px;margin:3px 0 2px}
+.panel .st{font-size:11px;font-family:var(--mono);letter-spacing:.08em;text-transform:uppercase;margin-bottom:10px}
+.panel .lbl{font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--mut);margin-top:10px}
+.panel .v{font-size:14px;color:#cdd2ea;line-height:1.5}
+.panel button{margin-top:14px;width:100%;background:linear-gradient(120deg,var(--comms),var(--data));color:#05060f;border:0;border-radius:10px;padding:11px;font-weight:700;cursor:pointer;font-family:var(--sans)}
+.panel button.done{background:var(--bg2);color:var(--mut);cursor:default}
+.legend{display:flex;gap:16px;justify-content:center;flex-wrap:wrap;margin:6px 0 30px;font-size:12px;color:var(--mut)}
+.legend span{display:flex;align-items:center;gap:6px}.legend .d{width:11px;height:11px;border-radius:50%}
+footer{padding:24px 0 60px;text-align:center;color:var(--mut);font-size:12px}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <div class="eyebrow">DARBY'S SKILL TREE · for Gordon</div>
+  <h1>Watch your powers grow.</h1>
+  <p class="sub">Everything we can do together, as one tree. Lit nodes are unlocked (we've used them). Tap any node to see what it does and how to wield it. Unlock new ones as you try them, your progress saves.</p>
+  <div class="prog"><div class="bar"><i id="bar"></i></div><div class="lbl" id="plbl"></div></div>
+  <div class="quest"><div class="q">⭐ Capability of the Week</div><h3>Voice — just talk to me</h3><p>Hold the mic in iMessage and send me a voice memo ("Darby, what's on my calendar tomorrow?"). I transcribe it locally and act. Do it once and this node lights up. 🟢</p></div>
+</div></header>
+
+<div class="wrap"><div class="stage">
+  <svg id="tree" viewBox="0 0 900 900" preserveAspectRatio="xMidYMid meet"></svg>
+  <div class="panel" id="panel">
+    <span class="x" id="px">×</span>
+    <div class="br" id="pbr"></div>
+    <div class="nm" id="pnm"></div>
+    <div class="st" id="pst"></div>
+    <div class="lbl">What it does</div><div class="v" id="pwhat"></div>
+    <div class="lbl">How to use it</div><div class="v" id="phow"></div>
+    <button id="pbtn"></button>
+  </div>
+</div>
+<div class="legend">
+  <span><span class="d" style="background:#fff;box-shadow:0 0 8px #fff"></span>Unlocked</span>
+  <span><span class="d" style="background:transparent;border:2px solid var(--comms)"></span>Available now</span>
+  <span><span class="d" style="background:#2a2f50"></span>Locked (future)</span>
+</div></div>
+
+<footer><div class="wrap">Darby's Skill Tree · one unlock a week via the Dispatch · your progress saves on this device · built June 22, 2026.</div></footer>
+
+<script>
+const BR={comms:{c:'#49d6e9',l:'Comms & Relationships'},research:{c:'#ffce5c',l:'Research & Intelligence'},creative:{c:'#ff5fa3',l:'Creative & Design'},ops:{c:'#54d08a',l:'Operations & Automation'},data:{c:'#a06bff',l:'Data & Knowledge'},world:{c:'#ff8a3d',l:'Your World & Life'}};
+// [name, state(unlocked|available|locked), what, how]
+const TREE={
+ comms:[
+  ['Bespoke outreach','unlocked','Warm, voice-matched notes to your people in your voice.','Just tell me who and the gist.'],
+  ['Multi-channel routing','unlocked','Right channel per person (Gmail for Android, iMessage for iPhone), never bounces.','Automatic; I handle it.'],
+  ['Voice — talk to me','available','Send a voice memo, I transcribe locally + act; I can reply in audio.','Hold the mic in iMessage.'],
+  ['Cadence / fade tracker','available','A daily "who is slipping" list across email + iMessage.','Ask "who am I forgetting?"'],
+  ['Event & RSVP microsites','unlocked','Bespoke invite + RSVP pages for any event.','Name the event.'],
+  ['Warm-intro mapping','unlocked','The warmest path to reach anyone in your network.','Ask "how do I reach X?"'],
+  ['Birthday / anniversary watch','locked','Pre-staged warm notes 3 days before each date.','I will surface them.']],
+ research:[
+  ['Deep research fan-out','unlocked','Many agents research a topic in parallel, then I synthesize + cite.','Ask me to "deeply research X."'],
+  ['Person / company dossier','unlocked','A sourced one-pager before any meeting or intro.','Give me a name.'],
+  ['Source discipline','unlocked','Primary-artifact rule; I flag conflicts instead of merging.','Always on.'],
+  ['Adversarial fact-check','available','A skeptic pass on dates/names/rosters before anything ships.','Say "fact-check this."'],
+  ['Daily multi-beat brief','available','Games + USC + World Cup + EDM + LGBTQ+, filtered to you.','Ask for "my morning brief."'],
+  ['Ticket / on-sale watch','available','Watch a show or resale page and alert on availability.','Name the artist/event.'],
+  ['Webpage-diff monitors','locked','Watch rosters, schedules, grant boards; report only changes.','I will alert you.']],
+ creative:[
+  ['Bespoke single-file sites','unlocked','Beautiful pages built + deployed free in minutes.','Tell me who/what it is for.'],
+  ['Visual-language range','unlocked','A different design language per subject, never a template.','I pick to fit the person.'],
+  ['Meme / card generation','unlocked','Original image cards from a one-line idea.','Say "make a meme for X."'],
+  ['Interactive data viz','unlocked','Force graphs, timelines, maps you can touch.','Ask to "visualize" something.'],
+  ['Speech production','unlocked','TTS + transcription; hear and tune a toast before you give it.','Say "read this back to me."'],
+  ['Slide / doc design','locked','Branded decks and one-pagers from a brief.','Coming soon.'],
+  ['Video / motion','locked','Title cards, reels, captions via ffmpeg.','Coming soon.']],
+ ops:[
+  ['Inbox triage digest','unlocked','Urgent / needs-reply / FYI, ranked by who matters.','Say "triage my inbox."'],
+  ['Calendar automation','unlocked','Events + ramped reminders, time-zone correct.','Tell me the plan.'],
+  ['Reminders & tasks','unlocked','Natural-language reminders and a running task list.','"Remind me to…"'],
+  ['6am Morning Brief','available','One push: today\'s calendar, travel buffers, owed replies, a learning bite.','Say "start my morning brief."'],
+  ['Draft-don\'t-send engine','available','Replies + intros in your exact voice, into Drafts, never auto-sent.','Say "draft a reply to X."'],
+  ['Trip dossier builder','locked','Confirmation emails to one timeline with delay alerts.','Coming soon.'],
+  ['Reliability spine','locked','Nightly backups, daemon restarts, a send-audit log.','Coming soon.']],
+ data:[
+  ['Personal data mining','unlocked','Your decade of email/calendar/iMessage, read for patterns.','Ask "what do you see?"'],
+  ['Relationship analytics','unlocked','Your orbits and clusters, ranked by real signal.','Ask "who is actually close?"'],
+  ['Pattern detection','unlocked','Trends and seasonality you can\'t feel from inside.','Always watching.'],
+  ['Knowledge graph (memory)','unlocked','Facts about your world that survive across our chats.','I remember; correct me anytime.'],
+  ['Dashboards & viz','unlocked','Your life as interactive maps.','Ask to "map it."'],
+  ['Open-loops tracker','locked','Mines your "I\'ll send / let me intro" promises and the unkept ones.','Coming soon.'],
+  ['Financial ledger','locked','Budgets, reimbursements owed, CRM-vs-bank checks.','Coming soon.']],
+ world:[
+  ['Games & USC support','unlocked','Bios, syllabi, CGC, speaker prep, in your voice.','Ask anytime.'],
+  ['GGP & advocacy ops','unlocked','Scholars, IGNITE, partner comms, inclusive framing.','Ask anytime.'],
+  ['EDM / festival concierge','unlocked','Lineups, tickets, calendars, the crew.','Tell me the show.'],
+  ['Gifting & celebrations','unlocked','Bespoke pages, toasts, gift intel.','Name the moment.'],
+  ['World Cup & sports','available','Verified schedules, watch-party logistics, no extrapolation.','Ask about a match.'],
+  ['Body / recovery steward','available','Rest buffers, sober-friendly defaults, protect the thin axis.','I will nudge gently.'],
+  ['NYC-week orchestrator','locked','Conflict-gate + master itinerary for July 17-23.','Coming soon.']]
+};
+const svg=document.getElementById('tree'),NS='http://www.w3.org/2000/svg',CX=450,CY=450;
+const order=Object.keys(TREE);
+const STATE=JSON.parse(localStorage.getItem('skillState')||'{}'); // name -> 'unlocked'
+const nodes=[];
+order.forEach((br,bi)=>{
+  const a=(bi/order.length)*Math.PI*2 - Math.PI/2;
+  let prev={x:CX,y:CY};
+  TREE[br].forEach((nd,i)=>{
+    const r=120+i*50, perp=((i%2)?1:-1)*16;
+    const x=CX+Math.cos(a)*r - Math.sin(a)*perp, y=CY+Math.sin(a)*r + Math.cos(a)*perp;
+    const st=STATE[nd[0]]?'unlocked':nd[1];
+    nodes.push({br,name:nd[0],state:st,what:nd[2],how:nd[3],x,y,px:prev.x,py:prev.y});
+    prev={x,y};
+  });
+});
+// edges first
+nodes.forEach(n=>{const e=document.createElementNS(NS,'line');e.setAttribute('class','edge');e.setAttribute('x1',n.px);e.setAttribute('y1',n.py);e.setAttribute('x2',n.x);e.setAttribute('y2',n.y);svg.appendChild(e);});
+// core
+const cg=document.createElementNS(NS,'g');
+const cc=document.createElementNS(NS,'circle');cc.setAttribute('cx',CX);cc.setAttribute('cy',CY);cc.setAttribute('r',40);cc.setAttribute('fill','#141a33');cc.setAttribute('stroke','#5b66a0');cc.setAttribute('stroke-width','2');
+const ct=document.createElementNS(NS,'text');ct.setAttribute('x',CX);ct.setAttribute('y',CY+6);ct.setAttribute('class','core');ct.textContent='Darby';
+cg.appendChild(cc);cg.appendChild(ct);svg.appendChild(cg);
+// nodes
+const els={};
+nodes.forEach(n=>{
+  const c=BR[n.br].c;
+  const g=document.createElementNS(NS,'g');g.setAttribute('class','node');g.setAttribute('transform',`translate(${n.x},${n.y})`);
+  const o=document.createElementNS(NS,'circle');
+  const t=document.createElementNS(NS,'text');t.setAttribute('y',-18);t.textContent=n.name.length>20?n.name.slice(0,19)+'…':n.name;
+  g.appendChild(o);g.appendChild(t);svg.appendChild(g);
+  g.addEventListener('click',()=>show(n));
+  els[n.name]={o,t,g};paint(n);
+});
+function paint(n){const c=BR[n.br].c,o=els[n.name].o;
+  if(n.state==='unlocked'){o.setAttribute('r',15);o.setAttribute('fill',c);o.setAttribute('stroke','#fff');o.setAttribute('stroke-width',1.5);o.setAttribute('opacity',1);o.style.filter='drop-shadow(0 0 7px '+c+')';}
+  else if(n.state==='available'){o.setAttribute('r',13);o.setAttribute('fill','transparent');o.setAttribute('stroke',c);o.setAttribute('stroke-width',2.5);o.setAttribute('opacity',1);o.style.filter='drop-shadow(0 0 5px '+c+')';}
+  else{o.setAttribute('r',10);o.setAttribute('fill','#1a1f3a');o.setAttribute('stroke','#3a4068');o.setAttribute('stroke-width',1);o.setAttribute('opacity',.7);o.style.filter='none';}
+}
+function progress(){const u=nodes.filter(n=>n.state==='unlocked').length;document.getElementById('bar').style.width=Math.round(u/nodes.length*100)+'%';document.getElementById('plbl').textContent=u+' of '+nodes.length+' unlocked';}
+progress();
+const panel=document.getElementById('panel');let cur=null;
+function show(n){cur=n;const c=BR[n.br].c;
+  const br=document.getElementById('pbr');br.textContent=BR[n.br].l;br.style.color=c;
+  document.getElementById('pnm').textContent=n.name;
+  const st=document.getElementById('pst');st.textContent=n.state==='unlocked'?'● Unlocked':n.state==='available'?'○ Available now':'◌ Locked';
+  st.style.color=n.state==='unlocked'?'#fff':n.state==='available'?c:'var(--mut)';
+  document.getElementById('pwhat').textContent=n.what;document.getElementById('phow').textContent=n.how;
+  const b=document.getElementById('pbtn');
+  if(n.state==='unlocked'){b.textContent='✓ Unlocked';b.className='done';b.onclick=null;}
+  else if(n.state==='available'){b.textContent='⚡ Mark as unlocked';b.className='';b.onclick=()=>{n.state='unlocked';STATE[n.name]=1;localStorage.setItem('skillState',JSON.stringify(STATE));paint(n);progress();show(n);};}
+  else{b.textContent='🔒 Ask Darby to build this';b.className='done';b.onclick=null;}
+  panel.classList.add('show');
+}
+document.getElementById('px').onclick=()=>panel.classList.remove('show');
+</script>
+</body>
+</html>

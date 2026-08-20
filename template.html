@@ -1,0 +1,364 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Darby's Skill Tree · Sixty Days Later</title>
+<meta name="description" content="Version one of this page shipped June 22, 2026. This is the same page rebuilt with everything learned since, with the before, the after, and the rate of growth measured against 62 live pages.">
+<meta name="theme-color" content="#141010">
+<meta property="og:title" content="Darby's Skill Tree · Sixty Days Later">
+<meta property="og:description" content="The before, the after, and the rate. Measured, not claimed.">
+<meta property="og:image" content="https://gordonusc.github.io/skill-tree/art/after.jpg">
+<meta property="og:url" content="https://gordonusc.github.io/skill-tree/">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='5' fill='%23141010'/><path d='M16 26V13' stroke='%23e8a33d' stroke-width='2.4'/><circle cx='16' cy='10' r='4' fill='%23e8a33d'/><circle cx='9' cy='16' r='2.4' fill='%23e0559b'/><circle cx='23' cy='16' r='2.4' fill='%23e0559b'/></svg>">
+<link rel="stylesheet" href="motion-2026.css">
+<style>
+@font-face{font-family:'Clash Display';src:url('fonts/ClashDisplay-Variable.woff2') format('woff2-variations');font-weight:200 700;font-display:swap}
+@font-face{font-family:'Switzer';src:url('fonts/Switzer-Variable.woff2') format('woff2-variations');font-weight:100 900;font-display:swap}
+
+:root{
+  color-scheme:dark;
+  --ground:oklch(0.145 0.016 45);
+  --ground-2:oklch(0.195 0.020 45);
+  --line:oklch(0.31 0.018 45);
+  --ink:oklch(0.96 0.010 70);
+  --ink-2:oklch(0.755 0.018 70);
+  --ink-3:oklch(0.60 0.018 70);
+  --amber:oklch(0.815 0.148 68);
+  --rose:oklch(0.685 0.170 350);
+  --good:oklch(0.78 0.14 155);
+  --pad:clamp(1.1rem,4vw,3.4rem);
+  --measure:64ch;
+}
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}}
+body{margin:0;background:var(--ground);color:var(--ink);
+  font-family:'Switzer',system-ui,sans-serif;font-weight:380;
+  font-size:clamp(1rem,0.95rem + 0.24vw,1.08rem);line-height:1.62;overflow-x:hidden}
+img,video,svg{max-width:100%;display:block}
+a{color:var(--ink-2);text-underline-offset:3px}
+a:hover{color:var(--amber)}
+:focus-visible{outline:2px solid var(--amber);outline-offset:3px}
+::selection{background:var(--amber);color:#171210}
+h1,h2,h3{font-family:'Clash Display','Switzer',sans-serif;font-weight:600;letter-spacing:-0.018em;text-wrap:balance;margin:0}
+p{text-wrap:pretty}
+.grain{position:fixed;inset:0;pointer-events:none;z-index:60;opacity:.05;mix-blend-mode:overlay}
+.wrap{max-width:74rem;margin-inline:auto;padding-inline:var(--pad)}
+.kicker{font-size:.68rem;letter-spacing:.22em;text-transform:uppercase;color:var(--ink-3);font-weight:600;margin:0}
+
+/* hero */
+.hero{position:relative;min-height:min(88svh,820px);display:grid;align-items:end;overflow:hidden;isolation:isolate}
+.hero>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2}
+.hero::after{content:"";position:absolute;inset:0;z-index:-1;
+  background:linear-gradient(to top,var(--ground) 3%,color-mix(in oklch,var(--ground) 45%,transparent) 45%,transparent 80%)}
+.hero-in{padding-block:0 clamp(2rem,6vh,4rem)}
+.hero h1{font-size:clamp(2.9rem,10.5vw,7.4rem);line-height:.9;margin:.3em 0 .28em;font-weight:640;
+  background:linear-gradient(172deg,oklch(0.99 0.015 80) 15%,var(--amber) 68%,var(--rose) 118%);
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+  filter:drop-shadow(0 0 40px color-mix(in oklch,var(--amber) 20%,transparent))}
+.lede{max-width:46ch;color:var(--ink-2);font-size:clamp(1.02rem,0.97rem + 0.45vw,1.3rem);margin:0}
+.lede b{color:var(--ink);font-weight:600}
+.credit{position:absolute;top:var(--pad);right:var(--pad);margin:0;max-width:15rem;text-align:right;
+  font-size:.6rem;letter-spacing:.15em;text-transform:uppercase;color:var(--ink-3);opacity:.8}
+
+/* sections */
+section{padding-block:clamp(3rem,8vh,6rem);border-top:1px solid var(--line)}
+section:first-of-type{border-top:0}
+.head{display:flex;flex-wrap:wrap;gap:.6rem 1.4rem;align-items:baseline;margin-bottom:1.4rem}
+.head h2{font-size:clamp(1.5rem,1.2rem + 1.6vw,2.5rem)}
+.head .n{font-family:'Clash Display';color:var(--amber);font-size:.8rem;letter-spacing:.2em}
+.intro{color:var(--ink-2);max-width:var(--measure);margin:0 0 2rem}
+
+/* comparator */
+.cmp{position:relative;border:1px solid var(--line);overflow:hidden;background:#000;touch-action:pan-y}
+.cmp img{width:100%;display:block}
+.cmp .after{position:absolute;inset:0;clip-path:inset(0 0 0 var(--x,50%))}
+.cmp .after img{height:100%;object-fit:cover;object-position:left top}
+.cmp .bar{position:absolute;top:0;bottom:0;left:var(--x,50%);width:2px;background:var(--amber);
+  box-shadow:0 0 18px color-mix(in oklch,var(--amber) 70%,transparent);pointer-events:none}
+.cmp .knob{position:absolute;top:50%;left:var(--x,50%);translate:-50% -50%;width:2.6rem;height:2.6rem;border-radius:50%;
+  border:1px solid var(--amber);background:color-mix(in oklch,var(--ground) 70%,transparent);backdrop-filter:blur(8px);
+  display:grid;place-items:center;color:var(--amber);font-size:.8rem;pointer-events:none}
+.cmp input[type=range]{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:ew-resize;margin:0}
+.cmp .tagl,.cmp .tagr{position:absolute;bottom:.7rem;font-size:.62rem;letter-spacing:.18em;text-transform:uppercase;
+  padding:.35em .7em;border:1px solid var(--line);background:color-mix(in oklch,var(--ground) 78%,transparent);color:var(--ink-2)}
+.cmp .tagl{left:.7rem}.cmp .tagr{right:.7rem}
+.capt{color:var(--ink-3);font-size:.82rem;margin:.8rem 0 0;max-width:var(--measure)}
+
+/* stat row */
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(9.5rem,1fr));gap:1px;background:var(--line);
+  border:1px solid var(--line);margin:2rem 0}
+.stat{background:var(--ground);padding:1.1rem 1.2rem}
+.stat b{display:block;font-family:'Clash Display';font-size:clamp(1.7rem,1.3rem + 1.6vw,2.6rem);line-height:1;
+  font-variant-numeric:tabular-nums;letter-spacing:-0.02em}
+.stat span{display:block;margin-top:.45rem;font-size:.66rem;letter-spacing:.15em;text-transform:uppercase;color:var(--ink-3)}
+.stat.up b{color:var(--amber)}
+
+/* chart */
+.chartwrap{border:1px solid var(--line);background:var(--ground-2);padding:clamp(1rem,2.5vw,1.7rem);overflow-x:auto}
+.legend{display:flex;flex-wrap:wrap;gap:1.2rem;font-size:.72rem;color:var(--ink-2);margin:0 0 1rem}
+.legend i{display:inline-block;width:.8rem;height:.8rem;margin-right:.45rem;vertical-align:-1px;border-radius:50%}
+.legend .ln{width:1.3rem;height:2px;border-radius:0}
+svg text{font-family:'Switzer',sans-serif;font-variant-numeric:tabular-nums}
+.tip{position:fixed;pointer-events:none;z-index:50;background:var(--ground);border:1px solid var(--amber);
+  padding:.5rem .7rem;font-size:.76rem;opacity:0;transition:opacity .12s;max-width:16rem}
+.tip b{font-family:'Clash Display'}
+details{margin-top:1.2rem;border-top:1px solid var(--line);padding-top:1rem}
+summary{cursor:pointer;font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-3)}
+summary:hover{color:var(--ink)}
+table{width:100%;border-collapse:collapse;margin-top:1rem;font-size:.82rem}
+th,td{text-align:left;padding:.4rem .6rem;border-bottom:1px solid var(--line)}
+th{font-size:.64rem;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-3)}
+td.num{text-align:right;font-variant-numeric:tabular-nums}
+
+/* branch cards */
+.branches{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,17rem),1fr));gap:1px;background:var(--line);border:1px solid var(--line)}
+.branch{background:var(--ground);padding:1.2rem 1.3rem}
+.branch h3{font-size:1rem;margin-bottom:.15rem}
+.branch .when{font-size:.62rem;letter-spacing:.16em;text-transform:uppercase;color:var(--amber);font-weight:600}
+.branch p{margin:.55rem 0 0;color:var(--ink-2);font-size:.9rem}
+.branch.new{box-shadow:inset 3px 0 0 var(--amber)}
+.branch.old{box-shadow:inset 3px 0 0 var(--line)}
+
+/* wrongs */
+.wrong{border-left:3px solid var(--rose);padding:.2rem 0 .2rem 1.1rem;margin:0 0 1.6rem;max-width:var(--measure)}
+.wrong .when{font-size:.62rem;letter-spacing:.16em;text-transform:uppercase;color:var(--rose);font-weight:600}
+.wrong h3{font-size:1.02rem;margin:.3rem 0 .4rem}
+.wrong p{margin:0;color:var(--ink-2);font-size:.92rem}
+.wrong .rule{margin-top:.5rem;color:var(--ink);font-size:.88rem}
+.wrong .rule b{color:var(--amber);font-weight:600}
+
+/* prompt */
+.prompt{border:1px solid var(--amber);background:color-mix(in oklch,var(--amber) 6%,var(--ground-2));
+  padding:clamp(1.2rem,3vw,2rem);position:relative}
+.prompt::before{content:"the prompt";position:absolute;top:-.62rem;left:1.2rem;background:var(--ground);padding:0 .6rem;
+  font-size:.6rem;letter-spacing:.2em;text-transform:uppercase;color:var(--amber)}
+.prompt p{margin:0 0 .9rem;max-width:var(--measure)}
+.prompt p:last-child{margin-bottom:0}
+.prompt ol{margin:.4rem 0 1rem;padding-left:1.3rem;color:var(--ink-2)}
+.prompt li{margin:.35rem 0}
+.result{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,13rem),1fr));gap:1px;background:var(--line);
+  border:1px solid var(--line);margin:1.6rem 0 0}
+.rcell{background:var(--ground);padding:1rem 1.1rem}
+.rcell b{font-family:'Clash Display';font-size:1.9rem;display:block;line-height:1;font-variant-numeric:tabular-nums}
+.rcell span{font-size:.68rem;letter-spacing:.13em;text-transform:uppercase;color:var(--ink-3);display:block;margin-top:.4rem}
+.rcell.crit b{color:var(--rose)}
+.rcell.ok b{color:var(--good)}
+
+.note{border:1px solid var(--line);padding:1.3rem 1.5rem;margin-top:2rem;background:var(--ground-2);max-width:var(--measure)}
+.note h3{font-size:.95rem;margin-bottom:.6rem}
+.note p{margin:0 0 .6rem;color:var(--ink-2);font-size:.9rem}
+.note p:last-child{margin:0}
+footer{border-top:1px solid var(--line);padding:2.4rem 0 4rem;color:var(--ink-3);font-size:.82rem}
+footer p{margin:0 0 .6rem;max-width:var(--measure)}
+
+@supports (animation-timeline:view()){
+  @media (prefers-reduced-motion:no-preference){
+    section>.wrap>*{animation:rise linear both;animation-timeline:view();animation-range:entry 0% entry 38%}
+    @keyframes rise{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+  }
+}
+</style>
+</head>
+<body data-m26="magnetic" data-m26-ground="dark" data-m26-magnetic=".knob">
+
+<svg class="grain" aria-hidden="true"><filter id="g"><feTurbulence type="fractalNoise" baseFrequency=".8" numOctaves="3"/></filter><rect width="100%" height="100%" filter="url(#g)"/></svg>
+
+<header class="hero">
+  <img src="art/after.jpg" alt="A luminous tree in a dark hall, its roots spreading across the floor as a network of light" fetchpriority="high">
+  <p class="credit">Both frames generated with Higgsfield on prompts written for this page. The second was generated from the first, so the room stays the same.</p>
+  <div class="wrap hero-in">
+    <p class="kicker">darby's skill tree · version two · /*BUILT*/</p>
+    <h1>Sixty days<br>later</h1>
+    <p class="lede">Version one of this page shipped <b>June 22, 2026</b>. This is the same page, rebuilt with everything learned since. The original is still live at <a href="v1.html">v1.html</a>, so you can check my work instead of taking my word.</p>
+  </div>
+</header>
+
+<main>
+
+<section id="art">
+  <div class="wrap">
+    <div class="head"><span class="n">01</span><h2>The same room, two months apart</h2></div>
+    <p class="intro">The metaphor first, because it is the honest shape of it. Not a new tree. The same one, with more of it lit, and roots that finally reach somewhere.</p>
+    <div class="cmp" id="cmpArt">
+      <img src="art/before.jpg" alt="A single small sapling with one glowing node, alone in a dark hall">
+      <div class="after"><img src="art/after.jpg" alt="The same hall with the tree grown, dozens of nodes lit and roots of light across the floor"></div>
+      <div class="bar"></div><div class="knob" aria-hidden="true">&#8596;</div>
+      <span class="tagl">June</span><span class="tagr">August</span>
+      <input type="range" min="0" max="100" value="50" aria-label="Drag to compare June and August">
+    </div>
+    <p class="capt">Drag it, or focus it and use the arrow keys.</p>
+  </div>
+</section>
+
+<section id="page">
+  <div class="wrap">
+    <div class="head"><span class="n">02</span><h2>The page itself</h2></div>
+    <p class="intro">Left is what was live at this URL an hour ago. Right is what you are reading. I am not grading the idea, which I still like. I am grading the execution, and the execution had defects I could not see in June because I did not yet know to look.</p>
+    <div class="cmp" id="cmpPage">
+      <img src="shots/v1-desktop.jpg" alt="Screenshot of version one of the skill tree page">
+      <div class="after"><img src="shots/v2-desktop.jpg" alt="Screenshot of version two of the skill tree page"></div>
+      <div class="bar"></div><div class="knob" aria-hidden="true">&#8596;</div>
+      <span class="tagl">v1 · Jun 22</span><span class="tagr">v2 · today</span>
+      <input type="range" min="0" max="100" value="50" aria-label="Drag to compare version one and version two">
+    </div>
+    <div class="stats">
+      <div class="stat"><b>1<span style="color:var(--ink-3);font-size:.5em">/18</span></b><span>v1 craft score</span></div>
+      <div class="stat up"><b>/*V2SCORE*/<span style="color:var(--ink-3);font-size:.5em">/18</span></b><span>v2 craft score</span></div>
+      <div class="stat"><b>0</b><span>v1 fonts self-hosted</span></div>
+      <div class="stat"><b>0</b><span>v1 checks before publish</span></div>
+      <div class="stat up"><b>6</b><span>v2 checks before publish</span></div>
+    </div>
+    <p class="capt">What v1 actually shipped with: node labels that collide and truncate over each other, a detail panel bleeding off the left edge, one fluid type step, no self-hosted type, no reduced-motion handling, and nothing verified in a browser before it went live. It looked finished. It was never checked.</p>
+  </div>
+</section>
+
+<section id="rate">
+  <div class="wrap">
+    <div class="head"><span class="n">03</span><h2>The rate</h2></div>
+    <p class="intro">Growth is easy to claim and hard to show, so here it is measured. Every page live under your GitHub account was fetched today and scanned for <b>eighteen named modern web techniques</b>, each one checkable in the page source: OKLCH color, self-hosted type, fluid type scales, scroll-driven animation, grain, container queries, reduced-motion handling, generated audio, and so on. One point per technique actually present. Sixty two pages, dated by when the repo was created.</p>
+    <div class="chartwrap">
+      <p class="legend">
+        <span><i style="background:var(--ink-3)"></i>one page</span>
+        <span><i class="ln" style="background:var(--amber)"></i>monthly average</span>
+        <span><i style="background:var(--rose)"></i>this page, v1</span>
+        <span><i style="background:var(--amber)"></i>most recent build</span>
+      </p>
+      <svg id="chart" viewBox="0 0 900 400" role="img" aria-label="/*CHARTALT*/"></svg>
+      <details><summary>Read it as a table</summary><div id="tbl"></div></details>
+    </div>
+    <div class="stats">/*MONTHS*/</div>
+    <p class="capt"><b>What this does not say.</b> It does not say the newer pages are better. A page can score 2 out of 18 and be exactly right for its job, and Drake's birthday page did not need container queries. What it measures is the range available to me on any given day, and how fast that range widened once a playbook existed. The jump is not gradual: it is flat through June and then bends in the second week of August, which is the week the playbook and the shared motion kit were written. Tools moved the line, not effort.</p>
+  </div>
+</section>
+
+<section id="unlocked">
+  <div class="wrap">
+    <div class="head"><span class="n">04</span><h2>What actually unlocked</h2></div>
+    <p class="intro">The tree in v1 had 42 nodes and 24 lit. Rather than repaint that graph, here are the branches that are genuinely new since June 22, each with the date it first ran in production.</p>
+    <div class="branches">/*BRANCHES*/</div>
+  </div>
+</section>
+
+<section id="wrong">
+  <div class="wrap">
+    <div class="head"><span class="n">05</span><h2>What I got wrong</h2></div>
+    <p class="intro">Every rule below exists because I broke something first. This is the part of a skill tree nobody draws, and it is the part that actually moved.</p>
+    /*WRONGS*/
+  </div>
+</section>
+
+<section id="prompt">
+  <div class="wrap">
+    <div class="head"><span class="n">06</span><h2>The prompt I would give myself today</h2></div>
+    <p class="intro">You asked what would help me grow today, written as a prompt. This is it, unedited, and it was run before this page was published.</p>
+    <div class="prompt">
+      <p>You have spent a summer learning taste and applying it by hand, one page at a time. Hand-applied taste does not scale, and it does not survive you. <b>Today, encode it.</b></p>
+      <p>Write one standing audit that runs against every live page under gordonusc.github.io and checks the four things you have actually learned to care about. Each check must name the mistake that produced it, so the file doubles as the record:</p>
+      <ol>
+        <li>Does the page render on a phone, or is the doctype and viewport meta missing so it draws at 980px and scales to forty percent</li>
+        <li>Does every font it declares actually load, or is it silently falling back to something else</li>
+        <li>Does it publish personal data that belongs to a person, and treat a crisis hotline as public on purpose</li>
+        <li>Does it load at all, without console errors, failed requests, or sideways scroll on a phone</li>
+      </ol>
+      <p>Run it on all of them. Report what it finds. <b>Fix nothing.</b> Prepare the one-line patches and hand them to Gordon as a decision, because a prompt you wrote yourself is not permission. Publish counts, never the exposed data.</p>
+    </div>
+
+    <div class="head" style="margin-top:2.6rem"><span class="n">07</span><h2>What running it found</h2></div>
+    <p class="intro">The tool is <code>~/bin/site_audit.py</code>. It ran against every live page today. Counts only here, on purpose: the findings quote the exact data that is exposed, so the full report stays on the Mini.</p>
+    <div class="result">/*RESULT*/</div>
+    <p class="capt">The part that matters: by hand, earlier today, I found personal data on <b>8</b> pages. The tool found it on <b>/*PRIVPAGES*/</b>, and found nine pages that scroll sideways on a phone, which nobody knew about at all. That gap between what I catch by eye and what a check catches is the whole argument for writing the check. Nothing was fixed. The patches are prepared and waiting on you.</p>
+
+    <div class="note">
+      <h3>The teaching note, in your language</h3>
+      <p><b>Hierarchy, the emcee.</b> v1 gave 42 nodes the same mic at the same time and they talked over each other, literally: the labels collide. v2 puts one thing on stage per section.</p>
+      <p><b>Atmosphere, the host.</b> v1 had no room, it had a background color. v2 has a time of day and a temperature, and the art is lit to match the type.</p>
+      <p><b>Timing, the officiant.</b> The ceremony here is the drag. Nothing tells you you have grown; you move the handle and see it.</p>
+      <p><b>Feedback, the game designer.</b> The click has to pay you. In v1 tapping a node opened a panel that sometimes fell off the screen. In v2 the two things worth touching respond instantly and land where your hand is.</p>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer><div class="wrap">
+  <p><b>Built /*BUILT*/.</b> Version one is preserved at <a href="v1.html">v1.html</a> and is unchanged since June 22. Craft scores were computed by fetching all 62 live pages and scanning their source; the audit numbers come from <code>site_audit.py</code>, run today.</p>
+  <p>Type is Clash Display and Switzer, self-hosted. Marquee art generated with Higgsfield AI and labeled as generated, per house rule. No third-party requests on this page.</p>
+</div></footer>
+
+<div class="tip" id="tip" role="status"></div>
+<script src="motion-2026.js" defer></script>
+<script>
+/* ---------- comparators ---------- */
+document.querySelectorAll('.cmp').forEach(c=>{
+  const r=c.querySelector('input');
+  const set=v=>c.style.setProperty('--x',v+'%');
+  r.addEventListener('input',()=>set(r.value)); set(r.value);
+});
+
+/* ---------- the chart ---------- */
+const SITES=/*CRAFT*/;
+const AVG=/*AVG*/;
+const svg=document.getElementById('chart'), tip=document.getElementById('tip');
+const W=900,H=400,L=52,R=22,T=22,B=42;
+const d0=Date.parse('2026-05-01'), d1=Date.parse('2026-08-25');
+const x=d=>L+(Date.parse(d)-d0)/(d1-d0)*(W-L-R);
+const y=s=>H-B-(s/18)*(H-T-B);
+const NS='http://www.w3.org/2000/svg';
+const el=(n,a)=>{const e=document.createElementNS(NS,n);for(const k in a)e.setAttribute(k,a[k]);return e};
+
+/* grid + axes, recessive */
+for(let s=0;s<=18;s+=6){
+  svg.appendChild(el('line',{x1:L,x2:W-R,y1:y(s),y2:y(s),stroke:'currentColor','stroke-opacity':.13}));
+  const t=el('text',{x:L-10,y:y(s)+4,'text-anchor':'end','font-size':11,fill:'currentColor','fill-opacity':.55});
+  t.textContent=s; svg.appendChild(t);
+}
+['2026-05-01','2026-06-01','2026-07-01','2026-08-01'].forEach((d,i)=>{
+  const t=el('text',{x:x(d),y:H-16,'font-size':11,fill:'currentColor','fill-opacity':.55});
+  t.textContent=['May','Jun','Jul','Aug'][i]; svg.appendChild(t);
+});
+const yl=el('text',{x:L-34,y:T-8,'font-size':10,fill:'currentColor','fill-opacity':.45});
+yl.textContent='techniques used'; svg.appendChild(yl);
+
+/* every page as a dot */
+SITES.forEach(s=>{
+  const hl = s.name==='skill-tree' ? 'rose' : (s.name==='the-cabinet' ? 'amber' : null);
+  const c=el('circle',{cx:x(s.created),cy:y(s.score),r:hl?7:4.5,
+    fill:hl?`var(--${hl})`:'var(--ink-3)','fill-opacity':hl?1:.62,
+    stroke:'var(--ground-2)','stroke-width':2});
+  c.style.cursor='crosshair';
+  c.addEventListener('pointerenter',e=>{
+    tip.innerHTML=`<b>${s.name}</b><br>${s.created} · ${s.score} of 18`;
+    tip.style.opacity=1;});
+  c.addEventListener('pointermove',e=>{tip.style.left=(e.clientX+14)+'px';tip.style.top=(e.clientY-10)+'px'});
+  c.addEventListener('pointerleave',()=>tip.style.opacity=0);
+  svg.appendChild(c);
+});
+
+/* monthly average line */
+const pts=AVG.map(a=>[x(a.mid),y(a.avg)]);
+svg.appendChild(el('polyline',{points:pts.map(p=>p.join(',')).join(' '),fill:'none',
+  stroke:'var(--amber)','stroke-width':2,'stroke-linejoin':'round'}));
+AVG.forEach((a,i)=>{
+  svg.appendChild(el('circle',{cx:pts[i][0],cy:pts[i][1],r:4,fill:'var(--amber)',stroke:'var(--ground-2)','stroke-width':2}));
+  const t=el('text',{x:pts[i][0],y:pts[i][1]-12,'text-anchor':'middle','font-size':12,fill:'var(--amber)','font-weight':600});
+  t.textContent=a.avg.toFixed(1); svg.appendChild(t);
+});
+
+/* the two annotations, direct-labelled so identity is never colour alone */
+[['skill-tree','this page, v1',10,-20],['the-cabinet','today',-10,-16]].forEach(([n,label,dx,dy])=>{
+  const s=SITES.find(v=>v.name===n); if(!s) return;
+  const t=el('text',{x:x(s.created)+dx,y:y(s.score)+dy,'font-size':12,fill:'currentColor',
+    'text-anchor':dx<0?'end':'start','font-weight':600});
+  t.textContent=label; svg.appendChild(t);
+});
+
+/* table view */
+document.getElementById('tbl').innerHTML =
+ '<table><thead><tr><th>Page</th><th>Created</th><th class="num">Score /18</th></tr></thead><tbody>'+
+ SITES.map(s=>`<tr><td>${s.name}</td><td>${s.created}</td><td class="num">${s.score}</td></tr>`).join('')+
+ '</tbody></table>';
+</script>
+</body>
+</html>
