@@ -46,16 +46,23 @@ for name, d in audit.items():
 n_findings = sum(by_sev.values())
 n_clean = sum(1 for d in audit.values() if not d["issues"])
 
+# The 16:33 run, before Gordon authorised the cleanup. Kept as a fixed record because
+# the live report is now a different, cleaner file and history should not be editable.
+FIRST_RUN = dict(pages=62, findings=53, clean=34, privacy_pages=16, overflow=9,
+                 fonts=2, viewport=1, requests=1)
+
 RESULT = [
-    ("", str(len(audit)), "pages audited"),
-    ("ok", str(n_clean), "came back clean"),
-    ("crit", str(n_findings), "findings"),
-    ("crit", str(len(by_kind.get("privacy", []))), "pages publishing personal data"),
-    ("", str(len(by_kind.get("overflow", []))), "scroll sideways on a phone"),
-    ("", str(len(by_kind.get("fonts", []))), "silent font fallbacks"),
-    ("", str(len(by_kind.get("phone", []))), "missing viewport meta"),
-    ("", str(len(by_kind.get("requests", []))), "with a broken asset"),
+    ("", str(FIRST_RUN["pages"]), "pages audited"),
+    ("ok", str(FIRST_RUN["clean"]), "came back clean"),
+    ("crit", str(FIRST_RUN["findings"]), "findings"),
+    ("crit", str(FIRST_RUN["privacy_pages"]), "pages publishing personal data"),
+    ("", str(FIRST_RUN["overflow"]), "scroll sideways on a phone"),
+    ("", str(FIRST_RUN["fonts"]), "silent font fallbacks"),
+    ("", str(FIRST_RUN["viewport"]), "missing viewport meta"),
+    ("", str(FIRST_RUN["requests"]), "with a broken asset"),
 ]
+# what is true now, re-measured after Gordon said clean it up
+NOW = dict(privacy_pages=len(by_kind.get("privacy", [])), findings=n_findings, clean=n_clean)
 
 BRANCHES = [
     ("new", "Jul 13", "Generated image and video",
@@ -126,7 +133,9 @@ out = (tpl.replace("/*CRAFT*/", json.dumps(rows, separators=(",", ":")))
           .replace("/*RESULT*/", result_html)
           .replace("/*MONTHS*/", months_html)
           .replace("/*CHARTALT*/", chart_alt)
-          .replace("/*PRIVPAGES*/", str(len(by_kind.get("privacy", []))))
+          .replace("/*PRIVPAGES*/", str(FIRST_RUN["privacy_pages"]))
+          .replace("/*NOWPRIV*/", str(NOW["privacy_pages"]))
+          .replace("/*NOWCLEAN*/", str(NOW["clean"]))
           .replace("/*V2SCORE*/", str(v2score))
           .replace("/*BUILT*/", TODAY.strftime("%B %-d, %Y")))
 assert "—" not in out and "–" not in out, "em dash slipped in"
